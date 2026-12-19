@@ -1,0 +1,16 @@
+build/
+.build/
+.swiftpm/
+*.zip
+*.dmg
+.DS_Store
+*.p12
+*.pem
+*.key
+*.p8
+*.cer
+*.mobileprovision
+.env*
+config*.json
+icons/
+.claude/
