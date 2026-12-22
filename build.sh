@@ -13,7 +13,7 @@ cat > "$A/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>Floats</string><key>CFBundleIdentifier</key><string>dev.threeb.floats</string>
 <key>CFBundleName</key><string>Floats</string><key>CFBundleDisplayName</key><string>Floats</string>
 <key>CFBundleIconFile</key><string>Floats</string>
-<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0.0</string><key>CFBundleVersion</key><string>1</string>
+<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0.1</string><key>CFBundleVersion</key><string>2</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>MIT License</string>
 </dict></plist>
@@ -23,7 +23,8 @@ P
 ID=-
 security find-identity -v -p codesigning | grep -q "Developer ID Application" && ID="$(security find-identity -v -p codesigning | grep -m1 'Developer ID Application' | sed 's/.*"\(.*\)"/\1/')"
 [[ $ID == - ]] && security find-certificate -c "Floats Local" >/dev/null 2>&1 && ID="Floats Local"
-codesign -f -o runtime -s "$ID" "$APP"; echo "built: $PWD/$APP (signed: $ID)"
+TS=--timestamp=none; [[ $ID == Developer\ ID* ]] && TS=--timestamp  # Apple's notary service needs a real timestamp
+codesign -f -o runtime $TS -s "$ID" "$APP"; echo "built: $PWD/$APP (signed: $ID)"
 if [[ $1 == install ]]; then
   pkill -x Floats || true; sleep 0.5
   rm -rf /Applications/Floats.app; cp -R "$APP" /Applications/; echo "installed: /Applications/Floats.app"

@@ -10,16 +10,15 @@ You need macOS 14 (Sonoma) or later, on an Apple silicon or Intel Mac. (So far i
 
 1. Download **Floats-mac.zip** from the [latest release](https://github.com/threebdev/floats-mac/releases/latest) and double-click it to unpack it.
 2. Drag **Floats** into your **Applications** folder.
-3. Open it. macOS says it can't check the app, because Floats isn't notarized by Apple (that needs a paid developer account). Click **Done**, not Move to Bin.
-4. Open **System Settings › Privacy & Security**, scroll down to the message about Floats and click **Open Anyway**. You only do this once per download. If you'd rather not, [build it yourself](#building).
-5. Floats asks for Accessibility permission, which lets it bring apps forward and minimise them. Click **Open System Settings** and switch on **Floats**.
-6. The manager opens. Click **Add…** to choose an app, a file or folder, or a web address. You can also drop apps from Finder straight onto the round Floats button at the right-hand side of the screen.
+3. Open it. macOS asks once whether you want to open an app from the internet: click **Open**. (Floats is signed and notarized by Apple.)
+4. Floats asks for Accessibility permission, which lets it bring apps forward and minimise them. Click **Open System Settings** and switch on **Floats**.
+5. The manager opens. Click **Add…** to choose an app, a file or folder, or a web address. You can also drop apps from Finder straight onto the round Floats button at the right-hand side of the screen.
 
 Point at the round button and your buttons fan out. Click one to open its app, and click it again to minimise the app.
 
 Floats starts by itself when you log in. To stop that, untick **Start Floats at login** in the manager.
 
-**To update:** quit Floats from its menu-bar icon, then replace it in Applications with the new version. Your buttons are kept.
+**To update:** quit Floats from its menu-bar icon, then replace it in Applications with the new version. Your buttons are kept. Coming from 1.0.0, macOS needs the Accessibility permission again, because the app is now signed differently: if Floats is already in the list in **System Settings › Privacy & Security › Accessibility**, remove it with **–**, then open Floats and allow it again.
 
 ## What it does
 
