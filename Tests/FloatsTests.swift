@@ -198,6 +198,23 @@ final class FloatsTests: XCTestCase {
         }
     }
 
+    func testClickingTheHubOpensAndClosesTheFan() {
+        typing { app, _ in
+            let f = app.floater!
+            f.clickedHub()
+            XCTAssertTrue(f.expanded, "a click opens it")
+            f.clickedHub()
+            XCTAssertTrue(f.expanded, "a click straight after it opened (by pointing) doesn't close it")
+            f.openedAt = Date().addingTimeInterval(-1)
+            f.clickedHub()
+            XCTAssertFalse(f.expanded, "a later click closes it")
+            XCTAssertTrue(f.heldShut, "and pointing doesn't reopen it at once")
+            f.clickedHub()
+            XCTAssertTrue(f.expanded, "the next click opens it again")
+            XCTAssertFalse(f.heldShut)
+        }
+    }
+
     func testShortcutKeysHaveReadableNames() {
         for code in 0..<UInt16(127) {
             let n = Manager.keyName(code)

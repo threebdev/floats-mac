@@ -137,6 +137,8 @@ final class Floater: NSObject, NSMenuDelegate {
     var animTimer: Timer?
     let bin = Bin()
     var seen = Date.distantPast
+    var openedAt = Date.distantPast         // a click just after pointing opened the fan doesn't close it again
+    var heldShut = false                    // closed by a click: pointing doesn't reopen it until the pointer leaves the hub
     var reach: CGFloat = 0
     var activeID: UUID?
     var ticks = 0
@@ -364,7 +366,8 @@ final class Floater: NSObject, NSMenuDelegate {
         let down = NSEvent.pressedMouseButtons & 1 != 0
         let overHub = hub.frame.contains(m)
         let over = buttons.first { $0.panel.isVisible && $0.panel.alphaValue > 0.5 && $0.panel.frame.contains(m) }
-        if overHub && !expanded && !down && !dragging { expanded = true; seen = now; layout() }
+        if !overHub { heldShut = false }
+        if overHub && !expanded && !down && !dragging && !heldShut { expanded = true; seen = now; openedAt = now; layout() }
         if expanded {
             if menuOpen || dragging || overHub || over != nil || hypot(m.x - center.x, m.y - center.y) <= reach + 14 { seen = now }
             else if now.timeIntervalSince(seen) > 0.45 { expanded = false; layout() }
@@ -378,7 +381,7 @@ final class Floater: NSObject, NSMenuDelegate {
     }
 
     func clicked(_ v: ButtonView) {
-        guard let item = v.item else { if !expanded { expanded = true; seen = Date(); layout() }; return }   // the hub opens the fan
+        guard let item = v.item else { clickedHub(); return }
         tip.hide()
         if let b = buttons.first(where: { $0.view === v }) {
             b.panel.alphaValue = 0.6                                     // a brief dim, so the click is felt
@@ -392,6 +395,13 @@ final class Floater: NSObject, NSMenuDelegate {
             }
         }
         Actions.click(item)
+    }
+
+    // A click on the hub opens the fan, or closes it (and it stays closed while the pointer rests there).
+    func clickedHub() {
+        let now = Date()
+        if !expanded { expanded = true; heldShut = false; seen = now; openedAt = now; layout() }
+        else if now.timeIntervalSince(openedAt) > 0.6 { expanded = false; heldShut = true; tip.hide(); layout() }
     }
 
     // The hub: moves and remembers the spot. A button: shows the bin; let go on the bin to remove it,
