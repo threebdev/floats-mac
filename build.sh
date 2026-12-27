@@ -13,7 +13,7 @@ cat > "$A/Info.plist" <<'P'
 <key>CFBundleExecutable</key><string>Floats</string><key>CFBundleIdentifier</key><string>dev.threeb.floats</string>
 <key>CFBundleName</key><string>Floats</string><key>CFBundleDisplayName</key><string>Floats</string>
 <key>CFBundleIconFile</key><string>Floats</string>
-<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0.1</string><key>CFBundleVersion</key><string>2</string>
+<key>CFBundlePackageType</key><string>APPL</string><key>CFBundleShortVersionString</key><string>1.0.2</string><key>CFBundleVersion</key><string>3</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/>
 <key>NSHumanReadableCopyright</key><string>MIT License</string>
 </dict></plist>
